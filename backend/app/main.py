@@ -1,8 +1,10 @@
+import asyncio
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 from app.db import Base, engine
-from app import models  # noqa: F401  (tables register karta hai)
-from app.routes import health, auth_routes
+from app import models  # noqa: F401
+from app.routes import health, auth_routes, matches
+from app.simulator import run_forever
 
 Base.metadata.create_all(bind=engine)
 
@@ -17,3 +19,8 @@ app.add_middleware(
 
 app.include_router(health.router)
 app.include_router(auth_routes.router)
+app.include_router(matches.router)
+
+@app.on_event("startup")
+async def start_simulator():
+    asyncio.create_task(run_forever())
