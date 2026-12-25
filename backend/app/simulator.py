@@ -2,6 +2,7 @@ import asyncio, random
 from sqlalchemy.orm import Session
 from app.db import SessionLocal
 from app.models import Ball, Match
+from app.predictions import settle_over
 
 MATCH_ID = "demo"
 INTERVAL_SEC = 3
@@ -39,8 +40,10 @@ async def run_forever():
             ensure_demo_match(db)
             last = db.query(Ball).filter_by(match_id=MATCH_ID)\
                      .order_by(Ball.seq.desc()).first()
-            db.add(next_ball(last))
+            ball = next_ball(last)
+            db.add(ball)
             db.commit()
+            settle_over(db, MATCH_ID, ball.innings, ball.over)
         finally:
             db.close()
         await asyncio.sleep(INTERVAL_SEC)
