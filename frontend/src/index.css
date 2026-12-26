@@ -93,3 +93,16 @@ body {
   background: var(--line); color: var(--text); border: none;
   padding: 6px 12px; border-radius: 8px; cursor: pointer;
 }
+.chat-list { max-height: 220px; overflow-y: auto; display: flex; flex-direction: column; gap: 8px; margin-bottom: 12px; }
+.chat-msg { font-size: 14px; background: var(--bg); padding: 8px 10px; border-radius: 10px; }
+.chat-msg b { color: var(--accent); margin-right: 6px; }
+.chat-form { display: flex; gap: 8px; }
+.chat-form input {
+  flex: 1; padding: 10px; border-radius: 10px; border: 1px solid var(--line);
+  background: var(--bg); color: var(--text); font-size: 14px;
+}
+.chat-form button {
+  padding: 10px 16px; border: none; border-radius: 10px;
+  background: var(--accent); color: #052e16; font-weight: 600; cursor: pointer;
+}
+.chat-form button:disabled { opacity: 0.5; cursor: default; }

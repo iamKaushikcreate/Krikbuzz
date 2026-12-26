@@ -1,10 +1,11 @@
 import { useEffect, useRef, useState } from "react";
 import Auth from "./auth";
+import ChatPanel from "./ChatPanel";
 
 const API = import.meta.env.VITE_API_URL || "http://127.0.0.1:8000";
 const WS = API.replace(/^http/, "ws");
 
-function Live() {
+function Live({ token }) {
   const [balls, setBalls] = useState([]);
   const [score, setScore] = useState(null);
   const [status, setStatus] = useState("connecting");
@@ -107,6 +108,8 @@ function Live() {
           </div>
         ))}
       </section>
+
+      <ChatPanel token={token} />
     </main>
   );
 }
@@ -132,7 +135,7 @@ export default function App() {
         <span>Hi, {auth.user.name}</span>
         <button type="button" onClick={logout}>Logout</button>
       </div>
-      <Live />
+      <Live token={auth.token} />
     </>
   );
 }
