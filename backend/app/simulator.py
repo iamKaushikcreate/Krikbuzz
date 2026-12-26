@@ -26,10 +26,12 @@ def next_ball(prev):
     if over >= 20:
         innings, over, bio = 2, 0, 0
 
-    extra = random.choices([None, "wide", "noball"], weights=[90, 5, 5])[0]
+    extra = random.choices([None, "wide", "noball"], weights=[93, 3.5, 3.5])[0]
     is_legal = 0 if extra in ("wide", "noball") else 1
-    runs = random.choices([0, 1, 2, 4, 6], weights=[30, 35, 10, 15, 5])[0]
-    wicket = 1 if random.random() < 0.05 else 0
+    runs = random.choices([0, 1, 2, 3, 4, 6], weights=[35, 30, 8, 1, 14, 5])[0]
+    if extra == "wide":
+        runs = 0
+    wicket = 1 if random.random() < 0.03 else 0
 
     return Ball(match_id=MATCH_ID, seq=seq, innings=innings, over=over,
                 ball_in_over=bio, runs=runs, extras=extra,

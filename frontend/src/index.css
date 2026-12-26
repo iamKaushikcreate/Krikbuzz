@@ -1,0 +1,95 @@
+* { box-sizing: border-box; }
+
+:root {
+  --bg: #0b1020;
+  --card: #141b2e;
+  --line: #242d45;
+  --text: #e8ecf5;
+  --muted: #8b95b0;
+  --accent: #22c55e;
+  --wicket: #ef4444;
+  --four: #3b82f6;
+  --six: #a855f7;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+.app { max-width: 480px; margin: 0 auto; padding: 16px; min-height: 100vh; }
+
+.header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
+.header h1 { font-size: 20px; margin: 0; }
+
+.badge {
+  font-size: 12px; padding: 4px 10px; border-radius: 999px;
+  background: var(--line); color: var(--muted);
+}
+.badge.live { background: #14532d; color: var(--accent); }
+.badge.reconnecting { background: #78350f; color: #fbbf24; }
+
+.card {
+  background: var(--card); border: 1px solid var(--line);
+  border-radius: 16px; padding: 16px; margin-bottom: 14px;
+}
+
+.score { font-size: 40px; font-weight: 700; margin: 0; }
+.score-meta { color: var(--muted); font-size: 14px; margin-top: 4px; display: flex; gap: 14px; }
+
+.section-title { font-size: 13px; text-transform: uppercase; letter-spacing: 1px; color: var(--muted); margin: 0 0 8px; }
+
+.ball-row {
+  display: flex; gap: 12px; align-items: flex-start;
+  padding: 10px 0; border-bottom: 1px solid var(--line);
+}
+.ball-row:last-child { border-bottom: none; }
+
+.ball-chip {
+  min-width: 44px; height: 44px; border-radius: 50%;
+  display: grid; place-items: center; font-weight: 700; font-size: 14px;
+  background: var(--line); color: var(--text); flex-shrink: 0;
+}
+.ball-chip.four { background: var(--four); }
+.ball-chip.six { background: var(--six); }
+.ball-chip.wicket { background: var(--wicket); }
+.ball-chip.dot { background: #2a3350; color: var(--muted); }
+
+.ball-text { flex: 1; min-width: 0; }
+.ball-title { font-size: 14px; }
+.ball-comm { font-size: 13px; color: var(--muted); margin-top: 2px; }
+
+.empty, .loading { color: var(--muted); text-align: center; padding: 24px 0; font-size: 14px; }
+
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+.auth-wrap { display: flex; align-items: center; min-height: 100vh; }
+.auth-wrap .card { width: 100%; }
+.auth-title { margin: 0 0 4px; font-size: 22px; }
+.auth-form { display: flex; flex-direction: column; gap: 12px; margin-top: 16px; }
+.auth-form label { display: flex; flex-direction: column; gap: 6px; font-size: 13px; color: var(--muted); }
+.auth-form input {
+  padding: 12px; border-radius: 10px; border: 1px solid var(--line);
+  background: var(--bg); color: var(--text); font-size: 15px;
+}
+.auth-btn {
+  padding: 12px; border: none; border-radius: 10px; font-size: 15px; font-weight: 600;
+  background: var(--accent); color: #052e16; cursor: pointer;
+}
+.auth-btn:disabled { opacity: 0.6; cursor: default; }
+.auth-error { color: var(--wicket); font-size: 14px; margin: 0; }
+.auth-switch {
+  margin-top: 14px; background: none; border: none; color: var(--four);
+  cursor: pointer; font-size: 14px; padding: 0;
+}
+.user-bar {
+  max-width: 480px; margin: 0 auto; padding: 12px 16px 0;
+  display: flex; justify-content: space-between; align-items: center;
+  font-size: 14px; color: var(--muted);
+}
+.user-bar button {
+  background: var(--line); color: var(--text); border: none;
+  padding: 6px 12px; border-radius: 8px; cursor: pointer;
+}
