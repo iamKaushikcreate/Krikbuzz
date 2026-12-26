@@ -3,6 +3,8 @@ from sqlalchemy.orm import Session
 from app.db import SessionLocal
 from app.models import Ball, Match
 from app.predictions import settle_over
+from app.ai import ball_commentary
+from app.ws_hub import hub
 
 MATCH_ID = "demo"
 INTERVAL_SEC = 3
@@ -43,7 +45,26 @@ async def run_forever():
             ball = next_ball(last)
             db.add(ball)
             db.commit()
+            ball_id = ball.id
+            asyncio.create_task(add_commentary(ball_id))
             settle_over(db, MATCH_ID, ball.innings, ball.over)
+            await hub.broadcast(MATCH_ID, {
+                "type": "ball", "seq": ball.seq, "innings": ball.innings,
+                "over": ball.over, "ball_in_over": ball.ball_in_over,
+                "runs": ball.runs, "extras": ball.extras,
+                "is_legal": bool(ball.is_legal), "wicket": bool(ball.wicket),
+                "commentary": None,
+            })
         finally:
             db.close()
         await asyncio.sleep(INTERVAL_SEC)
+async def add_commentary(ball_id: int):
+    db = SessionLocal()
+    try:
+        ball = db.get(Ball, ball_id)
+        data = {"over": ball.over, "ball_in_over": ball.ball_in_over, "runs": ball.runs,
+                "extras": ball.extras, "wicket": ball.wicket}
+        ball.commentary = await asyncio.to_thread(ball_commentary, data)
+        db.commit()
+    finally:
+        db.close()

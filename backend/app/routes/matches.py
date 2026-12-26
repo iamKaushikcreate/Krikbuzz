@@ -17,7 +17,8 @@ def balls_since(match_id: str, since: int = Query(0), db: Session = Depends(get_
     return {"balls": [{"seq": b.seq, "innings": b.innings, "over": b.over,
                        "ball_in_over": b.ball_in_over, "runs": b.runs,
                        "extras": b.extras, "is_legal": bool(b.is_legal),
-                       "wicket": bool(b.wicket)} for b in rows]}
+                       "wicket": bool(b.wicket),
+                       "commentary": b.commentary} for b in rows]}
 
 @router.get("/{match_id}/scoreboard")
 def match_scoreboard(match_id: str, db: Session = Depends(get_db)):
