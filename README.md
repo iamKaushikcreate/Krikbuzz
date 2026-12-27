@@ -27,6 +27,54 @@ npm run dev
 
 Set `VITE_API_URL=http://127.0.0.1:8000` in `frontend/.env` if needed.
 
+## Realtime test (50 WebSocket clients)
+
+Script: `backend/scripts/load_ws.py`. It connects 50 clients to `/ws?matchId=demo`, waits for live balls, and measures how long each ball takes to reach all clients (fan-out spread).
+
+Run:
+    python scripts/load_ws.py --url https://krikbuzz-api-tw9m.onrender.com --clients 50 --balls 5
+
+| Run | Environment | Clients | Median spread | Max spread |
+|---|---|---|---|---|
+| 1 | Local | 50/50 | 8 ms | 12 ms |
+| 2 | Live (Render) | 50/50 | 8 ms | 957 ms |
+| 3 | Live (Render) | 50/50 | 19 ms | 684 ms |
+| 4 | Live (Render) | 50/50 | 18 ms | 539 ms |
+
+Honest notes:
+- All live runs passed the 1-second target, but the worst case (957 ms) was close to the limit.
+- The slowest ball in each live run was the first live ball after the clients connected. Later balls were 3 to 82 ms.
+- The test runs from one machine, so it measures fan-out inside the server, not real phone network latency.
+- Render free tier can cold-start, which adds delay to the first request.
+
+
+  ## Test logins
+
+- Fan: `fan.demo@example.com` / `demo1234`
+- Admin: local demo only (Render pe admin role set nahi hai). Local pe `make_admin.py` se banaya ja sakta hai.
+
+Ye accounts signup se banao, passwords sirf demo ke liye hain.
+
+## Feature status
+
+| Feature | Status | Notes |
+|---|---|---|
+| Auth and roles | Done | Bcrypt + JWT, admin-only `/simulate` (403 for fan) |
+| Live feed and scoreboard | Done | Seq per ball, legal-ball overs, innings reset |
+| Realtime WebSocket | Done | Fan-out and `since` replay, 50-client test |
+| Predictions and leaderboard | Done | Lock on server, one per over, 10/3 scoring. Leaderboard refreshes by polling |
+| Fan chat | Partial | Messages go over WebSocket; rate limit and moderation done |
+| AI commentary | Done | One line per ball, background task |
+| Ask the match | Done | DB-grounded, refuses player questions |
+| Innings summary (G2) | Not done | |
+| Redis scaling (G1) | Not done | Single instance only |
+| Bonus features | Not done | |
+
+## AI usage log
+
+- **Groq (`allam-2-7b`):** per-ball commentary, phrasing for "Ask the match", and chat moderation. Numbers always come from SQL, never from the model.
+- **AI coding assistant:** used to draft and debug code. Every file was reviewed and tested by me, and the tests are in `backend/test/`.
+
 ## Architecture
 Ball simulator (demo match, one ball every 3 s) → SQLite (balls with unique `(match_id, seq)`) → WebSocket hub (fan-out to every connected client) → React frontend.
 
