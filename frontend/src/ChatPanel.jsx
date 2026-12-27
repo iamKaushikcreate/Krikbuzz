@@ -38,13 +38,13 @@ export default function ChatPanel({ token }) {
       const data = await res.json();
       if (!res.ok) {
         throw new Error(
-          typeof data.detail === "string" ? data.detail : "Message check karo (max 280 characters)"
+          typeof data.detail === "string" ? data.detail : "check the message (max 280 characters)"
         );
       }
       setText("");
       load();
     } catch (err) {
-      setError(err.message || "Message nahi gaya");
+      setError(err.message || "Message not send");
     } finally {
       setSending(false);
     }
@@ -55,7 +55,7 @@ export default function ChatPanel({ token }) {
       <p className="section-title">Fan chat</p>
 
       <div className="chat-list" aria-live="polite">
-        {messages.length === 0 && <p className="empty">Abhi koi message nahi hai.</p>}
+        {messages.length === 0 && <p className="empty">No message till now.</p>}
         {messages.map((m) => (
           <div className="chat-msg" key={m.id}>
             <b>{m.user}</b>
@@ -69,7 +69,7 @@ export default function ChatPanel({ token }) {
           value={text}
           onChange={(e) => setText(e.target.value)}
           maxLength={280}
-          placeholder="Kuch likho..."
+          placeholder="Write something...."
           aria-label="Chat message"
         />
         <button type="submit" disabled={sending || !text.trim()}>
