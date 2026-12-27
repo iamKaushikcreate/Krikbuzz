@@ -2,7 +2,7 @@ import os
 import httpx
 
 GROQ_URL = "https://api.groq.com/openai/v1/chat/completions"
-MODEL = "llama-3.1-8b-instant"
+MODEL = "allam-2-7b"
 
 def llm(system: str, user: str, max_tokens: int = 80):
     key = os.getenv("GROQ_API_KEY")

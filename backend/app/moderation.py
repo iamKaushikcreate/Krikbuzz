@@ -31,7 +31,7 @@ def is_abusive(text: str) -> bool:
             "https://api.groq.com/openai/v1/chat/completions",
             headers={"Authorization": f"Bearer {key}"},
             json={
-                "model": "llama-3.1-8b-instant",
+                "model": "allam-2-7b",
                 "messages": [
                     {"role": "system", "content": "You are a chat moderator. Reply with only SAFE or ABUSIVE. ABUSIVE means slurs, threats, sexual harassment or hate."},
                     {"role": "user", "content": text},
