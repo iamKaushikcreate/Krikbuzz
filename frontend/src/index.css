@@ -120,3 +120,14 @@ body {
   border-bottom: 1px solid var(--line); font-size: 14px;
 }
 .board li:last-child { border-bottom: none; }
+.suggest-row { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+.suggest-btn {
+  padding: 6px 10px; border-radius: 999px; border: 1px solid var(--line);
+  background: var(--bg); color: var(--muted); font-size: 12px; cursor: pointer;
+}
+.suggest-btn:hover:not(:disabled) { color: var(--text); border-color: var(--accent); }
+.suggest-btn:disabled { opacity: 0.5; cursor: default; }
+.ask-answer {
+  margin-top: 12px; padding: 10px 12px; border-radius: 10px;
+  background: var(--bg); border-left: 3px solid var(--accent); font-size: 14px;
+}

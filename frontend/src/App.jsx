@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import Auth from "./auth";
 import ChatPanel from "./ChatPanel";
 import Predictions from "./Predictions";
+import AskPanel from "./AskPanel";
 
 const API = import.meta.env.VITE_API_URL || "http://127.0.0.1:8000";
 const WS = API.replace(/^http/, "ws");
@@ -110,6 +111,7 @@ function Live({ token }) {
         ))}
       </section>
       <Predictions token={token} />
+      <AskPanel />
       <ChatPanel token={token} />
     </main>
   );
