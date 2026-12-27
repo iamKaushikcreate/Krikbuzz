@@ -14,10 +14,16 @@ export default function ChatPanel({ token }) {
       .then(setMessages)
       .catch(() => {});
 
-  useEffect(() => {
+   useEffect(() => {
     load();
-    const id = setInterval(load, 4000);
-    return () => clearInterval(id);
+    const ws = new WebSocket(`${API.replace(/^http/, "ws")}/ws?matchId=demo&since=999999999`);
+    ws.onmessage = (e) => {
+      const m = JSON.parse(e.data);
+      if (m.type === "chat") {
+        setMessages((prev) => [...prev, { id: m.id, user: m.user, text: m.text }].slice(-50));
+      }
+    };
+    return () => ws.close();
   }, []);
 
   async function send(e) {
