@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import Auth from "./auth";
 import ChatPanel from "./ChatPanel";
+import Predictions from "./Predictions";
 
 const API = import.meta.env.VITE_API_URL || "http://127.0.0.1:8000";
 const WS = API.replace(/^http/, "ws");
@@ -87,13 +88,13 @@ function Live({ token }) {
             </div>
           </>
         ) : (
-          <p className="loading">Score load ho raha hai...</p>
+          <p className="loading">Score loading......</p>
         )}
       </section>
 
       <section className="card">
         <p className="section-title">Ball by ball</p>
-        {balls.length === 0 && <p className="empty">Abhi koi ball nahi aayi.</p>}
+        {balls.length === 0 && <p className="empty">No current ball</p>}
         {balls.map((b) => (
           <div className="ball-row" key={b.seq}>
             <div className={`ball-chip ${chipClass(b)}`} aria-label={`Ball ${b.over}.${b.ball_in_over + 1}`}>
@@ -108,7 +109,7 @@ function Live({ token }) {
           </div>
         ))}
       </section>
-
+      <Predictions token={token} />
       <ChatPanel token={token} />
     </main>
   );
